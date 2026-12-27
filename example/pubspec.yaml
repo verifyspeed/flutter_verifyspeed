@@ -1,6 +1,7 @@
 name: flutter_verifyspeed_example
 description: Shows how to verify phone numbers with flutter_verifyspeed.
 publish_to: none
+version: 1.0.0+1
 
 environment:
   sdk: ^3.12.0
