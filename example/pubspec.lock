@@ -78,10 +78,10 @@ packages:
     dependency: transitive
     description:
       name: flutter_verifyspeed_plugin
-      sha256: "98f3308662c0e74cad84d589f8479ad9016a3eff3a7ac2f942a369cfab9f0e74"
+      sha256: bc8494675046d3088057fb246aa84da87eb4ad91d7130715f62fa17d5410ed4d
       url: "https://pub.dev"
     source: hosted
-    version: "2.0.0-rc.1"
+    version: "2.0.0-rc.2"
   leak_tracker:
     dependency: transitive
     description:
