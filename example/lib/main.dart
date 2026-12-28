@@ -1,34 +1,22 @@
-import 'package:example/login_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_libphonenumber/flutter_libphonenumber.dart'
-    as libphonenumber;
+import 'package:flutter_verifyspeed/flutter_verifyspeed.dart';
+import 'package:flutter_verifyspeed_example/backend/backend.dart';
+import 'package:flutter_verifyspeed_example/home/home_page.dart';
+import 'package:flutter_verifyspeed_example/settings/keys.dart';
 
-Future<void> main({String? env}) async {
-  WidgetsFlutterBinding.ensureInitialized();
+void main() => runApp(const ExampleApp());
 
-  await libphonenumber.init();
-
-  runApp(const MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class ExampleApp extends StatelessWidget {
+  const ExampleApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData.light().copyWith(
-        primaryColor: const Color(0xFFFF5B36),
-        filledButtonTheme: FilledButtonThemeData(
-          style: FilledButton.styleFrom(backgroundColor: Colors.black),
-        ),
-        textSelectionTheme: TextSelectionThemeData(
-          cursorColor: Colors.black,
-          selectionColor: Colors.black.withValues(alpha: 0.4),
-          selectionHandleColor: Colors.black,
-        ),
-      ),
-      home: const LoginPage(),
-    );
-  }
+  Widget build(BuildContext context) => MaterialApp(
+    title: 'VerifySpeed example',
+    theme: ThemeData(colorSchemeSeed: Colors.green),
+    home: HomePage(
+      keys: Keys.fromEnvironment,
+      verifySpeed: VerifySpeed.instance,
+      createBackend: (serverKey) => Backend(serverKey: serverKey),
+    ),
+  );
 }
